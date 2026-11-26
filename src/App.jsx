@@ -11,6 +11,7 @@ import Contact from './sections/Contact'
 import { useState } from 'react'
 import Skills from './sections/Skills'
 import Loader from './components/Loader'
+import CustomCursor from './components/CustomCursor'
 
 const App = () => {
 
@@ -19,7 +20,7 @@ const App = () => {
   return (
     <ReactLenis
       root
-      className="relative w-full min-h-screen overflow-x-hidden"
+     className="relative w-full min-h-screen"
     >
 
       {/* =========================================
@@ -47,6 +48,8 @@ const App = () => {
             animate-[heroReveal_1.2s_ease-out_forwards]
           "
         >
+          <CustomCursor />
+
           <Navbar />
 
           <Hero />

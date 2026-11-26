@@ -63,20 +63,20 @@ const Loader = ({ onComplete }) => {
 {/* HUGE BACKGROUND NAME */}
 
 <div
-  className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
+  className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden px-2"
   style={{
-    zIndex: 0
+    zIndex: 0,
   }}
 >
   <div
     transition-style="in:wipe:up"
-    className="font-black uppercase whitespace-nowrap"
+    className="font-black uppercase whitespace-nowrap text-center"
     style={{
-      fontSize: 'clamp(120px, 25vw, 420px)',
+      fontSize: 'clamp(4.25rem, 23vw, 26.25rem)',
       lineHeight: 0.8,
       letterSpacing: '-0.06em',
       color: '#F5F5F5',
-      opacity: 0.075
+      opacity: 0.075,
     }}
   >
     SYRAXX
@@ -104,7 +104,6 @@ const Loader = ({ onComplete }) => {
       >
 
         {/* EMPTY CROSS */}
-
         <svg
           viewBox="0 0 240 240"
           className="absolute inset-0 w-full h-full"
@@ -158,7 +157,6 @@ const Loader = ({ onComplete }) => {
 
 
         {/* FILLED CROSS */}
-
         <div
           className="absolute inset-0"
           style={{
@@ -219,7 +217,6 @@ const Loader = ({ onComplete }) => {
 
 
         {/* GRADIENT BLOB */}
-
         <div
           className="absolute"
           style={{
@@ -288,7 +285,6 @@ const Loader = ({ onComplete }) => {
 
 
         {/* BUILD LABEL + COUNTER */}
-
         <div
           className="absolute flex items-center gap-3"
           style={{

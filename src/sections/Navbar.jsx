@@ -171,7 +171,7 @@ const Navbar = () => {
               </a>
              
            </div>
-         </nav>
+     </nav>
 
          {/* buttons */}
          <div
@@ -185,12 +185,10 @@ const Navbar = () => {
          >
            <span
              ref={topLineRef}
-             className="block w-8 h-0.5 bg-white rounded-full origin-center"
-           ></span>
+             className="block w-8 h-0.5 bg-white rounded-full origin-center"/>
            <span
              ref={bottomLineRef}
-             className="block w-8 h-0.5 bg-white rounded-full origin-center"
-           ></span>
+             className="block w-8 h-0.5 bg-white rounded-full origin-center" />
          </div>
    
    

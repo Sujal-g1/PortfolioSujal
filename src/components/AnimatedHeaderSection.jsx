@@ -1,175 +1,275 @@
+
 import { useRef, useEffect, useState } from 'react'
 import AnimatedTextLines from './AnimatedTextLines'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 
-const AnimatedHeaderSection = ({ subTitle, title, text, textColor, withScrollTrigger=false}) => {
+const AnimatedHeaderSection = ({
+  subTitle,
+  title,
+  text,
+  textColor,
+  withScrollTrigger = false,
+}) => {
+  const contextRef = useRef(null)
+  const headerRef = useRef(null)
 
-    const contextRef = useRef(null)
-    const headerRef = useRef(null)
-    const [currentTime, setCurrentTime] = useState('')
-    const [userLocation, setUserLocation] = useState('')
+  const [currentTime, setCurrentTime] = useState('')
+  const [userLocation, setUserLocation] = useState('')
 
-   useEffect(() => {
-  // CURRENT TIME
-  const updateTime = () => {
-    const time = new Intl.DateTimeFormat(undefined, {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    }).format(new Date())
+  // TIME + LOCATION
+  useEffect(() => {
+    let isMounted = true
 
-    setCurrentTime(time)
-  }
-  updateTime()
-  const timeInterval = setInterval(updateTime, 1000)
+    const updateTime = () => {
+      const time = new Intl.DateTimeFormat(undefined, {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(new Date())
 
-  // REAL USER LOCATION
-  const getLocation = () => {
-
-    if (!navigator.geolocation) {
-      setUserLocation('ERROR')
-      return
+      if (isMounted) setCurrentTime(time)
     }
 
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const { latitude, longitude } = position.coords
-        try {
+    updateTime()
+    const timeInterval = setInterval(updateTime, 1000)
 
-          const response = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=10&addressdetails=1`,
-            {
-              headers: {
-                'Accept-Language': 'en'
-              }
-            }
-          )
-
-          const data = await response.json()
-
-          const address = data.address
-
-          const city =
-            address.city ||
-            address.town ||
-            address.village ||
-            address.municipality ||
-            address.county
-
-          const country = address.country
-
-          if (city && country) {
-            setUserLocation(
-              `${city.toUpperCase()}`
-            )
-          } else if (city) {
-            setUserLocation(city.toUpperCase())
-          } else {
-            setUserLocation('LOCATION FOUND')
-          }
-
-        } catch (error) {
-          console.error('Reverse geocoding failed:', error)
-          setUserLocation('LOCATION UNAVAILABLE')
-        }
-      },
-
-      (error) => {
-        console.error('Location permission/error:', error)
-
-        setUserLocation('LOCATION OFF')
-      },
-
-      {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 300000
+    const getLocation = () => {
+      if (!navigator.geolocation) {
+        setUserLocation('LOCATION UNAVAILABLE')
+        return
       }
-    )
-  }
 
-  getLocation()
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const { latitude, longitude } = position.coords
 
-  // CLEANUP
+          try {
+            const response = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=10&addressdetails=1`,
+              {
+                headers: {
+                  'Accept-Language': 'en',
+                },
+              }
+            )
 
-  return () => {
-    clearInterval(timeInterval)
-  }
+            if (!response.ok) throw new Error('Location lookup failed')
 
-}, [])
+            const data = await response.json()
+            const address = data.address || {}
 
+            const city =
+              address.city ||
+              address.town ||
+              address.village ||
+              address.municipality ||
+              address.county
 
+            if (!isMounted) return
 
-        useGSAP(()=>{
-            const tl = gsap.timeline({
-                scrollTrigger:withScrollTrigger ?{
-                    trigger:contextRef.current,   
-                }: undefined 
-            })
-            tl.from(contextRef.current,{
-                y:"50vh",
-                duration:1,
-                ease:"circ.out"
-            })
-            tl.from(headerRef.current,{
-                y:"200",
-                duration:1,
-                ease:"circ.out"
-            },"<+0.2") 
-        },[])
+            setUserLocation(
+              city ? city.toUpperCase() : 'LOCATION FOUND'
+            )
+          } catch (error) {
+            console.error('Reverse geocoding failed:', error)
+
+            if (isMounted) {
+              setUserLocation('LOCATION UNAVAILABLE')
+            }
+          }
+        },
+        (error) => {
+          console.error('Location permission/error:', error)
+
+          if (isMounted) {
+            setUserLocation('LOCATION OFF')
+          }
+        },
+        {
+          enableHighAccuracy: false,
+          timeout: 10000,
+          maximumAge: 300000,
+        }
+      )
+    }
+
+    getLocation()
+
+    return () => {
+      isMounted = false
+      clearInterval(timeInterval)
+    }
+  }, [])
+
+  // GSAP ANIMATION
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({
+        scrollTrigger: withScrollTrigger
+          ? {
+              trigger: contextRef.current,
+            }
+          : undefined,
+      })
+
+      tl.from(contextRef.current, {
+        y: '50vh',
+        duration: 1,
+        ease: 'circ.out',
+      })
+
+      tl.from(
+        headerRef.current,
+        {
+          y: 200,
+          duration: 1,
+          ease: 'circ.out',
+        },
+        '<+0.2'
+      )
+    },
+    { scope: contextRef }
+  )
 
   return (
-     <div ref={contextRef}>
-
-    <div style={{
-        clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
-        className="">
     <div
-    ref={headerRef}
-     className="flex flex-col justify-center gap-12 sm:gap-16 pt-16 ">
+      ref={contextRef}
+      className="relative w-full max-w-full overflow-x-clip"
+    >
 
-    <p className={`text-sm font-light tracking-[0.3rem] sm:tracking-[0.5rem] uppercase px-10 ${textColor}`}>{subTitle}</p> 
+      {/* HEADER CONTENT */}
 
-   <div className="flex items-end justify-between gap-6 sm:px-10 px-6 pb-2">
+      <div
+        style={{
+          clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
+        }}
+        className="w-full"
+      >
+        <div
+          ref={headerRef}
+          className="
+            flex flex-col justify-center
+            gap-7 sm:gap-10 md:gap-16
+            pt-10 sm:pt-14 md:pt-16
+            w-full
+          "
+        >
 
-    <h1 className={`flex flex-col flex-wrap gap-12 ${textColor} uppercase banner-text-responsive sm:gap-16 md:block`}>{title}</h1>
-    <div
-  className={`
-    shrink-0
-    pb-2
-    sm:pb-4
-    ${textColor}
-    font-light
-    text-xs
-    sm:text-sm
-    tracking-[0.15em]
-    tabular-nums
-    flex
-    items-center
-    gap-3
-  `}
->
-  <span>{currentTime}</span>
+          {/* SUBTITLE */}
 
-  <span className="opacity-40">
-    {userLocation}
-  </span>
-</div>
+          <p
+            className={`
+              px-5 sm:px-8 md:px-10
+              text-[10px] sm:text-xs md:text-sm
+              font-light uppercase
+              tracking-[0.18em] sm:tracking-[0.35em] md:tracking-[0.5em]
+              leading-relaxed
+              ${textColor}
+            `}
+          >
+            {subTitle}
+          </p>
 
-    </div>
-     </div>
-    </div>
+          {/* NAME + TIME */}
 
-    <div className={`relative px-10 ${textColor} `}>
-    <div className="absolute inset-x-0 border-t-2"/>
-    <div className="py-12 sm:py-16 text-end">
-    <AnimatedTextLines text={text} className={`font-light uppercase value-text-responsive ${textColor} `} />
-           
-    </div>
-    </div>
+          <div
+            className="
+              flex flex-col
+              items-start
+              justify-between
+              gap-5 sm:gap-4
+              px-5 sm:px-8 md:px-10
+              pb-2
+              w-full min-w-0
+              sm:flex-row sm:items-end
+            "
+          >
 
+            {/* NAME */}
+
+            <h1
+              className={`
+                ${textColor}
+                uppercase
+                banner-text-responsive
+                leading-[0.85]
+                tracking-[-0.055em]
+                max-w-full
+                min-w-0
+                break-words
+              `}
+            >
+              {title}
+            </h1>
+
+            {/* TIME + LOCATION */}
+
+            <div
+              className={`
+                flex flex-wrap
+                items-center
+                gap-x-3 gap-y-1
+                sm:justify-end
+                sm:shrink-0
+                font-light
+                text-[10px] sm:text-xs md:text-sm
+                tracking-[0.1em] sm:tracking-[0.15em]
+                tabular-nums
+                ${textColor}
+              `}
+            >
+              <span className="whitespace-nowrap">
+                {currentTime || '--:--:--'}
+              </span>
+
+              <span className="opacity-40 max-w-[150px] sm:max-w-[180px] truncate">
+                {userLocation || 'LOCATING...'}
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      {/* DESCRIPTION */}
+
+      <div
+        className={`
+          relative
+          px-5 sm:px-8 md:px-10
+          ${textColor}
+          w-full
+        `}
+      >
+
+        {/* DIVIDER */}
+
+        <div className="w-full border-t border-current opacity-70" />
+
+        {/* TEXT */}
+
+        <div
+          className="
+            py-8 sm:py-12 md:py-16
+            text-right
+            w-full
+          "
+        >
+          <AnimatedTextLines
+            text={text}
+            className={`
+              font-light
+              uppercase
+              value-text-responsive
+              leading-relaxed
+              ${textColor}
+            `}
+          />
+        </div>
+
+      </div>
     </div>
   )
 }

@@ -196,3 +196,84 @@ body {
 }
 
 
+
+
+/* ---------------- */
+
+/* Prevent horizontal overflow across the website */
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  position: relative;
+}
+
+/* Prevent oversized elements from creating horizontal scroll */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Responsive media */
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* ---------------- */
+
+/* HERO NAME */
+
+.banner-text-responsive {
+  font-size: clamp(3rem, 11vw, 10rem);
+  line-height: 0.85;
+  overflow-wrap: anywhere;
+}
+
+/* HERO DESCRIPTION */
+
+.value-text-responsive {
+  font-size: clamp(1.15rem, 3.5vw, 3.5rem);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 639px) {
+  .banner-text-responsive {
+    font-size: clamp(3rem, 14vw, 5.5rem);
+    line-height: 0.9;
+  }
+
+  .value-text-responsive {
+    font-size: clamp(1.1rem, 5vw, 1.65rem);
+    line-height: 1.5;
+  }
+}
+
+
+
+/* ---------- cursor */
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  [role="button"] {
+    cursor: none;
+  }
+}
