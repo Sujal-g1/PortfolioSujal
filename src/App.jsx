@@ -12,6 +12,7 @@ import { useState } from 'react'
 import Skills from './sections/Skills'
 import Loader from './components/Loader'
 import CustomCursor from './components/CustomCursor'
+import EyeGame from './components/EyeGame'
 
 const App = () => {
 
@@ -63,6 +64,7 @@ const App = () => {
           <Skills />
 
           <Works />
+          <EyeGame />
 
           <ContactSummary />
 
