@@ -39,11 +39,18 @@ const PLUS_PATH = `
   Z
 `
 
+const SOUND_PRESETS = [
+  { type: "sine", startFreq: 520, endFreq: 180, duration: 0.045, volume: 0.06 },
+  { type: "triangle", startFreq: 680, endFreq: 240, duration: 0.04, volume: 0.05 },
+  { type: "sine", startFreq: 420, endFreq: 150, duration: 0.05, volume: 0.06 },
+]
+
 const CustomCursor = () => {
   const cursorRef = useRef(null)
+  const iconRef = useRef(null)
   const audioCtxRef = useRef(null)
 
-  const playClickSound = () => {
+  const playClickSound = (presetIndex = null) => {
     if (window.matchMedia("(pointer: coarse)").matches) return
 
     const AudioContext = window.AudioContext || window.webkitAudioContext
@@ -58,21 +65,32 @@ const CustomCursor = () => {
       ctx.resume()
     }
 
+    const preset =
+      presetIndex !== null
+        ? SOUND_PRESETS[presetIndex]
+        : SOUND_PRESETS[Math.floor(Math.random() * SOUND_PRESETS.length)]
+
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
 
-    osc.type = "sine"
-    osc.frequency.setValueAtTime(520, ctx.currentTime)
-    osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.045)
+    osc.type = preset.type
+    osc.frequency.setValueAtTime(preset.startFreq, ctx.currentTime)
+    osc.frequency.exponentialRampToValueAtTime(
+      preset.endFreq,
+      ctx.currentTime + preset.duration
+    )
 
-    gain.gain.setValueAtTime(0.06, ctx.currentTime)
-    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.045)
+    gain.gain.setValueAtTime(preset.volume, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      ctx.currentTime + preset.duration
+    )
 
     osc.connect(gain)
     gain.connect(ctx.destination)
 
     osc.start()
-    osc.stop(ctx.currentTime + 0.045)
+    osc.stop(ctx.currentTime + preset.duration)
   }
 
   useEffect(() => {
@@ -91,18 +109,22 @@ const CustomCursor = () => {
 
     const onMouseOver = (e) => {
       if (e.target.closest("a, button, .cursor-pointer")) {
-        cursorRef.current?.classList.add("scale-150", "rotate-45")
+        iconRef.current?.classList.add("scale-150", "rotate-45")
       }
     }
 
     const onMouseOut = (e) => {
       if (e.target.closest("a, button, .cursor-pointer")) {
-        cursorRef.current?.classList.remove("scale-150", "rotate-45")
+        iconRef.current?.classList.remove("scale-150", "rotate-45")
       }
     }
 
-    const onPointerDown = () => {
-      playClickSound()
+    const onPointerDown = (e) => {
+      if (e.target.closest("a, button, .cursor-pointer")) {
+        playClickSound(1)
+      } else {
+        playClickSound()
+      }
     }
 
     const animate = () => {
@@ -135,19 +157,24 @@ const CustomCursor = () => {
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className="fixed top-0 left-0 z-[9999] pointer-events-none hidden md:flex items-center justify-center w-8 h-8 transition-transform duration-150"
+      className="fixed top-0 left-0 z-[9999] pointer-events-none hidden md:flex items-center justify-center w-8 h-8"
     >
-      <svg
-        viewBox="0 0 240 240"
-        className="w-full h-full overflow-visible drop-shadow-[0_0_8px_rgba(245,191,3,0.45)]"
+      <div
+        ref={iconRef}
+        className="w-full h-full flex items-center justify-center transition-transform duration-150"
       >
-        <path
-          d={PLUS_PATH}
-          fill="rgba(245, 191, 3, 0.22)"
-          stroke="#f5bf03"
-          strokeWidth="12"
-        />
-      </svg>
+        <svg
+          viewBox="0 0 240 240"
+          className="w-full h-full overflow-visible drop-shadow-[0_0_8px_rgba(245,191,3,0.45)]"
+        >
+          <path
+            d={PLUS_PATH}
+            fill="rgba(245, 191, 3, 0.22)"
+            stroke="#f5bf03"
+            strokeWidth="12"
+          />
+        </svg>
+      </div>
     </div>
   )
 }
