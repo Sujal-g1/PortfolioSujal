@@ -163,7 +163,26 @@ export const projects = [
   },
 
   {
-    id: 3,
+  id: 3,
+  name: "flux.ide",
+  description:"A learning-first Integrated Development Environment designed to help students understand programming while writing code.",
+
+  href: "https://github.com/Sujal-g1/FluxIDE.git",
+
+  image: "/assets/projects/flux.png",
+
+  bgImage: "/assets/backgrounds/blanket.jpg",
+
+  frameworks: [
+    { id: 1, name: "React.js" },
+    { id: 2, name: "JavaScript" },
+    { id: 3, name: "Microservices" },
+    { id: 4, name: "AWS" },
+  ],
+},
+
+  {
+    id: 4,
     name: "Mobizee",
     description:
       "A smart mobility platform featuring real-time bus tracking, interactive maps, seat reservations, wallet integration, NFC ticketing, ride coordination, taxi booking, and live safety features.",
@@ -185,7 +204,7 @@ export const projects = [
   },
 
   {
-  id: 4,
+  id: 5,
   name: "Syraxx Ochi",
   description:
     "A creative agency website clone inspired by Ochi.design, recreating its bold visual identity, smooth animations, interactive layouts, and modern editorial-style user experience.",
@@ -207,7 +226,7 @@ export const projects = [
 },
 
 {
-  id: 5,
+  id: 6,
   name: "SocialScheduler",
   description:
     "An AI-powered social media automation platform designed to simplify content creation, scheduling, and social media management through an intelligent and streamlined workflow.",
@@ -221,9 +240,11 @@ export const projects = [
   frameworks: [
     { id: 1, name: "React.js" },
     { id: 2, name: "JavaScript" },
-    { id: 3, name: "AI / GenAI" },
+    { id: 3, name: "Ollama" },
   ],
 },
+
+
 ];
 
 export const skillGroups = [
@@ -238,6 +259,7 @@ export const skillGroups = [
     skills: [
       "React.js",
       "Next.js",
+      "Remix",
       "Tailwind CSS",
       "Material UI",
       "Zustand",
@@ -252,6 +274,7 @@ export const skillGroups = [
       "Node.js",
       "Express.js",
       "REST APIs",
+      "Microservices",
       "WebSockets",
       "WebRTC",
       "JWT",
@@ -260,9 +283,9 @@ export const skillGroups = [
   },
   {
     number: "04",
-    title: "AI / GenAI",
+    title: "AI",
     skills: [
-      "Generative AI",
+      "Langchain",
       "LLM Integration",
       "Prompt Engineering",
     ],
@@ -288,6 +311,7 @@ export const skillGroups = [
       "Postman",
       "Vercel",
       "Render",
+      "AWS"
     ],
   },
 ];

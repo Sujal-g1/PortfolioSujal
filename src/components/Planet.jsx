@@ -15,6 +15,13 @@ const Planet = (props) => {
 
   const { nodes, materials } = useGLTF('/models/Planet.glb')
 
+  // Inside Planet(props)
+useEffect(() => {
+  if (nodes && materials && props.onLoaded) {
+    props.onLoaded()
+  }
+}, [nodes, materials, props.onLoaded])
+
   // Listen to mouse movement across the entire browser
   useEffect(() => {
     const handleMouseMove = (event) => {

@@ -1,80 +1,62 @@
 
+import { useState, useCallback } from 'react'
+import ReactLenis from 'lenis/react'
 import Navbar from './sections/Navbar'
 import Hero from './sections/Hero'
 import ServiceSummary from './sections/ServiceSummary'
 import Services from './sections/Services'
-import ReactLenis from 'lenis/react'
 import About from './sections/About'
+import Skills from './sections/Skills'
 import Works from './sections/Works'
+import EyeGame from './components/EyeGame'
 import ContactSummary from './sections/ContactSummary'
 import Contact from './sections/Contact'
-import { useState } from 'react'
-import Skills from './sections/Skills'
 import Loader from './components/Loader'
 import CustomCursor from './components/CustomCursor'
-import EyeGame from './components/EyeGame'
 
 const App = () => {
+  const [isAssetLoaded, setIsAssetLoaded] = useState(false)
+  const [showHero, setShowHero] = useState(false)
 
-  const [isReady, setIsReady] = useState(false)
+  const handleAssetsReady = useCallback(() => {
+    setIsAssetLoaded(true)
+  }, [])
+
+  const handleLoaderComplete = useCallback(() => {
+    setShowHero(true)
+  }, [])
 
   return (
-    <ReactLenis
-      root
-     className="relative w-full min-h-screen"
-    >
-
-      {/* =========================================
-          LOADER
-          ========================================= */}
-
-      {!isReady && (
+    <ReactLenis root className="relative w-full min-h-screen">
+      {!showHero && (
         <Loader
-          onComplete={() => setIsReady(true)}
+          isAssetLoaded={isAssetLoaded}
+          onComplete={handleLoaderComplete}
         />
       )}
 
-
-      {/* =========================================
-          MAIN WEBSITE
-
-          IMPORTANT:
-          Don't mount the website until the
-          loader has completed.
-          ========================================= */}
-
-      {isReady && (
-        <div
-          className="
-            animate-[heroReveal_1.2s_ease-out_forwards]
-          "
-        >
-          <CustomCursor />
-
-          <Navbar />
-
-          <Hero />
-
-          <ServiceSummary />
-
-          <Services />
-
-          <About />
-
-          <Skills />
-
-          <Works />
-          <EyeGame />
-
-          <ContactSummary />
-
-          <Contact />
-        </div>
-      )}
-
+      {/* Keep Hero mounted (hidden or behind loader) so Planet.glb loads during the starter screen */}
+      <div
+        className={
+          showHero
+            ? 'opacity-100 animate-[heroReveal_1.2s_ease-out_forwards]'
+            : 'opacity-0 pointer-events-none select-none'
+        }
+      >
+        <CustomCursor />
+        <Navbar />
+        <Hero onModelLoaded={handleAssetsReady} />
+        <ServiceSummary />
+        <Services />
+        <About />
+        <Skills />
+        <Works />
+        <EyeGame />
+        <ContactSummary />
+        <Contact />
+      </div>
     </ReactLenis>
   )
 }
 
 export default App
-

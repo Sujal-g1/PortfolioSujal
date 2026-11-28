@@ -41,7 +41,6 @@ const Hero = () => {
       />
 
       {/* 3dmodel */}
-
     <figure
       aria-hidden="true"
       className="
