@@ -1,4 +1,7 @@
-import { useRef } from "react"
+
+
+
+import { useRef, useState } from "react"
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection"
 import AnimatedTextLines from "../components/AnimatedTextLines"
 import { useGSAP } from "@gsap/react"
@@ -11,6 +14,7 @@ const About = () => {
   const sectionRef = useRef(null)
   const imgWrapRef = useRef(null)
   const imgRef = useRef(null)
+  const [isImageHovered, setIsImageHovered] = useState(false)
 
   const text = `Passionate about clean architecture
   I build scalable, high-performance solutions 
@@ -124,9 +128,18 @@ const offClockItems = [
           {/* Portrait Column */}
           <div
             ref={imgWrapRef}
-            className="w-full max-w-[280px] sm:max-w-xs md:max-w-sm lg:w-[38%] lg:max-w-md shrink-0 will-change-transform"
+            onPointerEnter={() => setIsImageHovered(true)}
+            onPointerLeave={() => setIsImageHovered(false)}
+            className="w-full max-w-[280px] sm:max-w-xs md:max-w-sm lg:w-[38%] lg:max-w-md shrink-0 will-change-transform cursor-pointer"
           >
-            <div className="relative p-2 rounded-3xl border border-white/15 bg-zinc-950/80 shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
+            <div
+              className={`relative p-2 rounded-3xl border bg-zinc-950/80 transition-all duration-500 ${
+                isImageHovered
+                  ? "border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+                  : "border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+              }`}
+            >
+                 {/* ? "border-[#f5bf03]/60 shadow-[0_20px_60px_rgba(245,191,3,0.16)]" */}
               <img
                 ref={imgRef}
                 src="images/img.png"
@@ -134,59 +147,73 @@ const offClockItems = [
                 loading="lazy"
                 className="w-full aspect-[4/5] object-cover rounded-2xl will-change-transform"
               />
-
-              {/* <div className="mt-3 px-2 pb-1 flex items-center justify-between text-[11px] sm:text-xs uppercase tracking-[0.2em] text-white/50">
-                <span>Sujal Garg</span>
-                <span className="text-[#f5bf03]">Full-Stack</span>
-              </div> */}
             </div>
           </div>
 
           {/* Bio & Focus Column */}
-         <div className="w-full lg:flex-1 flex flex-col gap-6 sm:gap-8">
-  {/* Main Editorial Bio */}
-  <div className="text-[15px] sm:text-xl md:text-2xl lg:text-[1.65rem] leading-[1.65] sm:leading-relaxed font-light tracking-normal sm:tracking-wide text-white/75">
-    <AnimatedTextLines text={aboutBio} className="w-full" />
-  </div>
+          <div className="w-full lg:flex-1 flex flex-col gap-5 sm:gap-6">
+            {/* Main Editorial Bio */}
+            <div className="text-[15px] sm:text-xl md:text-2xl lg:text-[1.65rem] leading-[1.65] sm:leading-relaxed font-light tracking-normal sm:tracking-wide text-white/75">
+              <AnimatedTextLines text={aboutBio} className="w-full" />
+            </div>
 
-  {/* Off The Clock — Clean Mobile Scannability */}
-  <div className="pt-4 border-t border-white/15">
-    <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-white/40 mb-3">
-      When I’m Off The Clock
-    </p>
+            {/* Interactive Divider Line with Image-Hover Lighting */}
+            <div
+              aria-hidden="true"
+              className="relative w-full h-[1px] my-1 overflow-hidden bg-white/15"
+            >
+              <span
+                className={`block h-full w-full transition-all duration-700 ease-out ${
+                  isImageHovered
+                    ? "opacity-100 scale-x-100 shadow-[0_0_14px_2px_rgba(245,191,3,0.75)]"
+                    : "opacity-0 scale-x-0"
+                }`}
+                style={{
+                  transformOrigin: "left center",
+                  background:
+                    "linear-gradient(90deg, rgba(245,191,3,0.2) 0%, #f5bf03 50%, rgba(245,191,3,0.15) 100%)",
+                }}
+              />
+            </div>
 
-    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-      {offClockItems.map((item) => (
-        <li
-          key={item.text}
-          className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2.5 text-xs sm:text-sm leading-snug text-white/75"
-        >
-          <span className="shrink-0 text-sm sm:text-base leading-none mt-0.5">
-            {item.icon}
-          </span>
-          <span>{item.text}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
+            {/* Off The Clock */}
+            <div className="pt-1">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-white/40 mb-3">
+                When I’m Off The Clock
+              </p>
 
-  {/* Focus Pills */}
-  <div className="about-highlights pt-4 border-t border-white/15">
-    <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-white/40 mb-3">
-      Core Focus
-    </p>
-    <div className="flex flex-wrap gap-1.5 sm:gap-2.5">
-      {focusAreas.map((item) => (
-        <span
-          key={item}
-          className="about-pill px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-sm tracking-wide sm:tracking-wider uppercase rounded-full border border-white/15 bg-white/[0.03] text-white/80 hover:border-[#f5bf03]/70 hover:text-[#f5bf03] transition-colors duration-300"
-        >
-          {item}
-        </span>
-      ))}
-    </div>
-  </div>
-</div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                {offClockItems.map((item) => (
+                  <li
+                    key={item.text}
+                    className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2.5 text-xs sm:text-sm leading-snug text-white/75"
+                  >
+                    <span className="shrink-0 text-sm sm:text-base leading-none mt-0.5">
+                      {item.icon}
+                    </span>
+                    <span>{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Focus Pills */}
+            <div className="about-highlights pt-4 border-t border-white/15">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-white/40 mb-3">
+                Core Focus
+              </p>
+              <div className="flex flex-wrap gap-1.5 sm:gap-2.5">
+                {focusAreas.map((item) => (
+                  <span
+                    key={item}
+                    className="about-pill px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-sm tracking-wide sm:tracking-wider uppercase rounded-full border border-white/15 bg-white/[0.03] text-white/80 hover:border-[#f5bf03]/70  transition-colors duration-300"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,72 +1,115 @@
 import { useRef } from "react"
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection"
-import { servicesData  } from "../constants"
+import { servicesData } from "../constants"
 import { useGSAP } from "@gsap/react"
 import { useMediaQuery } from "react-responsive"
 import gsap from "gsap"
+import { ScrollTrigger } from "gsap/all"
 
+gsap.registerPlugin(ScrollTrigger)
 
 const Services = () => {
-    const serviceRef = useRef([])
-    const isDesktop = useMediaQuery({minWidth : "48rem"}) //768px
-    const text = `I make creative websites that feels real`
+  const sectionRef = useRef(null)
+  const serviceRef = useRef([])
+  const isDesktop = useMediaQuery({ minWidth: "48rem" }) // 768px
 
-    useGSAP(()=>{
-        serviceRef.current.forEach((el)=>{
-            if(!el) return;
-            gsap.from(el,{
-                y:200,
-                scrollTrigger:{
-                    trigger:el,
-                    start:"top 80%"
-                },
-                duration:1,
-                ease:"circ.out"
-            })
+  const text = `I make creative websites that feels real`
+
+  useGSAP(
+    () => {
+      const cards = serviceRef.current.filter(Boolean)
+
+      cards.forEach((el) => {
+        gsap.from(el, {
+          y: isDesktop ? 120 : 60,
+          opacity: 0,
+          duration: 0.85,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            once: true,
+          },
         })
-    },[ ])
- 
+      })
+    },
+    { scope: sectionRef, dependencies: [isDesktop] }
+  )
+
   return (
-    <section className='min-h-screen bg-black rounded-t-4xl' id='services'>
-        
-    <AnimatedHeaderSection
-    subTitle={"Behind the Screen, Beyond the Scene"}
-    title={"Service"}
-    text={text}
-    textColor={"text-white"}  
-    withScrollTrigger={true}/>
+    <section
+      ref={sectionRef}
+      id="services"
+      className="min-h-screen bg-black text-white rounded-t-3xl md:rounded-t-[3rem] pb-16 md:pb-24"
+    >
+      <AnimatedHeaderSection
+        subTitle="Behind the Screen, Beyond the Scene"
+        title="Service"
+        text={text}
+        textColor="text-white"
+        withScrollTrigger={true}
+      />
 
-    {servicesData.map((service, idx)=>(
-        <div ref={(ele)=> (serviceRef.current[idx]= ele)} key={idx}
-        className="sticky px-10 pt-6 pb-12 text-white bg-black border-t-2 border-white/30 "
-        style={ isDesktop ?{top:`calc(10vh + ${idx*5}em)`,
-            marginBottom:`${(servicesData.length - idx-1)*5}rem`,
-        }: {top:0}}
-        >
+      <div className="relative">
+        {servicesData.map((service, idx) => (
+          <div
+            ref={(ele) => (serviceRef.current[idx] = ele)}
+            key={service.title || idx}
+            className="sticky px-5 pt-6 pb-10 sm:px-8 sm:pt-8 sm:pb-12 md:px-10 lg:px-14 bg-black border-t border-white/25 transition-colors duration-300 shadow-[0_-12px_32px_rgba(0,0,0,0.85)]"
+            style={
+              isDesktop
+                ? {
+                    top: `calc(10vh + ${idx * 4.5}rem)`,
+                    marginBottom: `${(servicesData.length - idx - 1) * 4.5}rem`,
+                  }
+                : {
+                    top: `calc(4.5rem + ${idx * 0.75}rem)`,
+                  }
+            }
+          >
+            <div className="flex flex-col gap-5 sm:gap-6 font-light max-w-6xl">
+              {/* Header row with service number + title */}
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-white">
+                  {service.title}
+                </h2>
+                <span className="text-xs sm:text-sm tracking-[0.25em] uppercase text-[#f5bf03] shrink-0">
+                  0{idx + 1}
+                </span>
+              </div>
 
-        <div className="flex items-center justify-between gap-4 font-light">
-        <div className="flex flex-col gap-6">
-        <h2 className="text-4xl lg:text-5xl">{service.title}</h2>
-        <p className="text-xl tracking-widest leading-relaxed lg:text-2xl text-white/60 text-pretty">{service.description}</p>
-        <div className="flex flex-col gap-2 sm:gap-4 text-2xl lg:text-3xl text-white/80">
-        {service.items.map((item, itemIdx)=>(
-        <div key={`item-${idx}-${itemIdx}`}>
-        <h3 className="flex">
-        <span className="mr-12 text-white/30 text-lg">0{itemIdx+1}</span>
-        {item.title}
-        </h3>
-        {/* <p className="ml-16 mt-2 text-base lg:text-lg text-white/50"> {item.description} </p> */}
-        {itemIdx < service.items.length -1 && (
-        <div className="w-full h-px my-2 bg-white/30" /> )}
-        </div>
+              {/* Service description */}
+              <p className="text-sm sm:text-base md:text-xl lg:text-2xl tracking-wide sm:tracking-wider leading-relaxed text-white/60 max-w-4xl text-pretty">
+                {service.description}
+              </p>
+
+              {/* Deliverables / Sub-items */}
+              <div className="flex flex-col gap-2 sm:gap-3 pt-1 text-base sm:text-xl md:text-2xl lg:text-3xl text-white/85">
+                {service.items.map((item, itemIdx) => (
+                  <div
+                    key={`item-${idx}-${itemIdx}`}
+                    className="group/item"
+                  >
+                    <h3 className="flex items-baseline py-1 transition-transform duration-300 group-hover/item:translate-x-2">
+                      <span className="mr-4 sm:mr-8 md:mr-12 text-xs sm:text-sm md:text-lg tracking-widest text-white/35 group-hover/item:text-[#f5bf03] transition-colors duration-300 shrink-0">
+                        0{itemIdx + 1}
+                      </span>
+                      <span className="group-hover/item:text-white transition-colors duration-300">
+                        {item.title}
+                      </span>
+                    </h3>
+
+                    {itemIdx < service.items.length - 1 && (
+                      <div className="w-full h-px my-2 bg-white/15" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         ))}
-        </div>
-        </div>
-        </div>
-
-        </div>
-    ))}
-
+      </div>
     </section>
   )
 }
