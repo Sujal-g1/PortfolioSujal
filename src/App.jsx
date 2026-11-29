@@ -47,8 +47,8 @@ const App = () => {
         <Navbar />
         <Hero onModelLoaded={handleAssetsReady} />
         <ServiceSummary />
-        <Services />
         <About />
+        <Services />
         <Skills />
         <Works />
         <EyeGame />

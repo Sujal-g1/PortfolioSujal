@@ -7,6 +7,8 @@ import AnimatedTextLines from "../components/AnimatedTextLines"
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/all"
+import { LineDotTopVertical } from "lucide-react"
+
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -24,7 +26,7 @@ const aboutBio = `Good software feels alive on the surface and holds up under pr
 I’m drawn to problems where speed, trust, and real-world stakes meet: privacy-first communication powered by real-time chat and WebRTC, practical AI built into healthcare workflows, and connected mobility platforms driven by live tracking and smart telemetry.`
 
 const offClockItems = [
-  { icon: '⚡️', text: 'Prototyping fresh stacks and fast product experiments' },
+  { icon:  <LineDotTopVertical />, text: 'Prototyping fresh stacks and fast product experiments' },
   { icon: '🧠', text: 'Digging into AI systems, architecture, and cleaner ways to handle complexity' },
   { icon: '💻', text: 'Shipping side projects that stretch unfamiliar engineering edges' },
   { icon: '🎨', text: 'Obsessing over UI feel, motion, and visual rhythm until every detail clicks' },
@@ -189,7 +191,8 @@ const offClockItems = [
                     className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2.5 text-xs sm:text-sm leading-snug text-white/75"
                   >
                     <span className="shrink-0 text-sm sm:text-base leading-none mt-0.5">
-                      {item.icon}
+                      {/* {item.icon} */}
+                      <LineDotTopVertical />
                     </span>
                     <span>{item.text}</span>
                   </li>
