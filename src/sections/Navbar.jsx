@@ -224,7 +224,7 @@ const Navbar = () => {
                         </p>
 
                         <a
-                            href="mailto:sujal.work2005@gmail.com"
+                            href="mailto:sujalgarg.work@gmail.com"
                             className="
                                 text-base
                                 tracking-wider
@@ -235,7 +235,7 @@ const Navbar = () => {
                                 sm:text-lg
                             "
                         >
-                            sujal.work2005@gmail.com
+                            sujalgarg.work@gmail.com
                         </a>
                     </div>
 
@@ -482,8 +482,8 @@ export default Navbar
 //              <div className="font-light">
 //                <p className="tracking-wider text-white/50">E-mail</p>
 //                <a className="text-xl tracking-widest lowercase text-pretty"
-//                href="mailto:sujal.work2005@gmail.com">
-//                  sujal.work2005@gmail.com
+//                href="mailto:sujalgarg.work@gmail.com">
+//                   sujalgarg.work@gmail.com
 //                </a>
 //              </div>
 //              {/* social media */}

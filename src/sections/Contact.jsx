@@ -66,10 +66,10 @@ const Contact = () => {
               </h2>
               <div className="w-full h-px my-3 bg-white/30" />
               <a
-                href="mailto:sujal.work2005@gmail.com"
+                href="mailto:sujalgarg.work@gmail.com"
                 className="text-base sm:text-xl tracking-widest lowercase break-all text-white/80 hover:text-[#f5bf03] transition-colors duration-300"
               >
-                sujal.work2005@gmail.com
+                sujalgarg.work@gmail.com
               </a>
             </div>
 
