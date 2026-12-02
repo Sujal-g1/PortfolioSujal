@@ -121,7 +121,7 @@ export default function ResumeDownloadButton() {
         items-center justify-center gap-3
         px-6 py-3 mt-2 min-w-[200px]
         text-[11px] tracking-widest uppercase
-        border border-white/30 rounded-full
+        border border-red-700 rounded-full
         transition-all duration-300
         select-none cursor-pointer
         ${status === "idle"

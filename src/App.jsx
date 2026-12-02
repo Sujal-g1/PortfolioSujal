@@ -1,7 +1,6 @@
-
 import { Analytics } from '@vercel/analytics/react'
-
 import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import ReactLenis from 'lenis/react'
 import Navbar from './sections/Navbar'
 import Hero from './sections/Hero'
@@ -15,47 +14,44 @@ import ContactSummary from './sections/ContactSummary'
 import Contact from './sections/Contact'
 import CustomCursor from './components/CustomCursor'
 import Loader from './components/Loader'
+import NotFound from './sections/NotFound'
 
-const App = () => {
 
-
-const [isReady, setIsReady] = useState(false)
+const PortfolioHome = () => {
+  const [isReady, setIsReady] = useState(false)
 
   return (
     <ReactLenis root className="relative w-full min-h-screen">
+      {!isReady && <Loader onComplete={() => setIsReady(true)} />}
 
-
-       {!isReady && (
-        <Loader
-          onComplete={() => setIsReady(true)}
-        />
-      )}
-
-
-      {/* Keep Hero mounted (hidden or behind loader) so Planet.glb loads during the starter screen */}
       {isReady && (
-        <div
-          className="
-            animate-[heroReveal_1.2s_ease-out_forwards]
-          "
-        >
-
-        <CustomCursor />
-        <Navbar />
-        <Hero  />
-        <ServiceSummary />
-        <About />
-        <Services />
-        <Skills />
-        <Works />
-        <EyeGame />
-        <ContactSummary />
-        <Contact />
-      </div> 
-    )}
-
-      <Analytics/>
+        <div className="animate-[heroReveal_1.2s_ease-out_forwards]">
+          <CustomCursor />
+          <Navbar />
+          <Hero />
+          <ServiceSummary />
+          <About />
+          <Services />
+          <Skills />
+          <Works />
+          <EyeGame />
+          <ContactSummary />
+          <Contact />
+        </div>
+      )}
     </ReactLenis>
+  )
+}
+
+const App = () => {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<PortfolioHome />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <Analytics />
+    </BrowserRouter>
   )
 }
 
