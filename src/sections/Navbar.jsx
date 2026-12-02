@@ -6,6 +6,7 @@ import { socials } from '../constants'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { Link } from 'react-scroll'
+import ResumeDownloadButton from '../components/ResumeDownloadButton'
 
 const Navbar = () => {
     const navRef = useRef(null)
@@ -274,7 +275,7 @@ const Navbar = () => {
                     </div>
 
                     {/* Resume */}
-                    <a
+                    {/* <a
                         href="/resume.pdf"
                         download="Sujal-Garg-Resume.pdf"
                         className="
@@ -300,7 +301,11 @@ const Navbar = () => {
                     >
                         Download Resume
                         <span className="text-lg">↓</span>
-                    </a>
+                    </a> */}
+
+                    <ResumeDownloadButton />
+
+
                 </div>
             </nav>
 

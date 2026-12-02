@@ -5,6 +5,7 @@ import Marquee from "../components/Marquee"
 import { socials } from "../constants"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/all"
+import ResumeDownloadButton from "../components/ResumeDownloadButton"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -97,23 +98,12 @@ const Contact = () => {
             </div>
 
             {/* Resume */}
-            <div className="social-link flex flex-col">
+            <div className="social-link flex flex-col items-start">
               <h2 className="text-[22px] sm:text-[26px] lg:text-[32px] leading-none text-white/90">
                 Resume
               </h2>
               <div className="w-full h-px my-3 bg-white/30" />
-              <div>
-                <a
-                  href="/resume.pdf"
-                  download="Sujal-Garg-Resume.pdf"
-                  className="resume-btn inline-flex items-center justify-center text-xs sm:text-sm gap-3 px-5 py-3 mt-1 tracking-widest uppercase border border-white/25 rounded-full text-white/90 transition-all duration-300 hover:scale-[1.03] hover:border-[#f5bf03] hover:text-[#f5bf03] active:scale-95"
-                >
-                  Download Resume
-                  <span aria-hidden="true" className="text-base">
-                    ↓
-                  </span>
-                </a>
-              </div>
+              <ResumeDownloadButton />
             </div>
           </div>
         </div>
