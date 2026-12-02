@@ -47,7 +47,7 @@ export default function ResumeDownloadButton() {
   const triggerFileDownload = () => {
     const link = document.createElement("a");
     link.href = "/resume.pdf";
-    link.download = "Sujal-Garg-Resume.pdf";
+    link.download = "SujalGarg-Resume.pdf";
 
     document.body.appendChild(link);
     link.click();

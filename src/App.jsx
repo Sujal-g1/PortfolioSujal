@@ -1,4 +1,6 @@
 
+import { Analytics } from '@vercel/analytics/react'
+
 import { useState, useCallback } from 'react'
 import ReactLenis from 'lenis/react'
 import Navbar from './sections/Navbar'
@@ -55,6 +57,8 @@ const App = () => {
         <ContactSummary />
         <Contact />
       </div>
+
+      <Analytics/>
     </ReactLenis>
   )
 }
