@@ -1,4 +1,5 @@
 import { useRef } from "react"
+import { Link } from "react-router-dom"
 import { useGSAP } from "@gsap/react"
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection"
 import Marquee from "../components/Marquee"
@@ -6,6 +7,7 @@ import { socials } from "../constants"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/all"
 import ResumeDownloadButton from "../components/ResumeDownloadButton"
+import DirectChatBanner from "../components/DirectChatBanner"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -105,6 +107,8 @@ const Contact = () => {
               <div className="w-full h-px my-3 bg-white/30" />
               <ResumeDownloadButton />
             </div>
+
+              <DirectChatBanner />
           </div>
         </div>
       </div>

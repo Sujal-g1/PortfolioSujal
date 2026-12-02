@@ -683,3 +683,25 @@ svg {
     transition: none !important;
   }
 }
+
+
+/* ------ chat */
+
+/* Chat page scrollbar */
+.chat-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #51452c transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: #51452c;
+  border-radius: 20px;
+}

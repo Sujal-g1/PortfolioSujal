@@ -16,6 +16,10 @@ import CustomCursor from './components/CustomCursor'
 import Loader from './components/Loader'
 import NotFound from './sections/NotFound'
 
+import { supabase } from './lib/supabase'
+import Chat from './sections/Chat'
+import Admin from './sections/Admin'
+
 
 const PortfolioHome = () => {
   const [isReady, setIsReady] = useState(false)
@@ -44,10 +48,16 @@ const PortfolioHome = () => {
 }
 
 const App = () => {
+
+  console.log('Supabase connected:', supabase)
+
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<PortfolioHome />} />
+        <Route path="/chat" element={<Chat />} />
+        <Route path="/admin/login" element={<Admin />} />
+      <Route path="/admin/messages" element={<Admin />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Analytics />
