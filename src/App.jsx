@@ -1,7 +1,7 @@
 
 import { Analytics } from '@vercel/analytics/react'
 
-import { useState, useCallback } from 'react'
+import { useState } from 'react'
 import ReactLenis from 'lenis/react'
 import Navbar from './sections/Navbar'
 import Hero from './sections/Hero'
@@ -13,41 +13,36 @@ import Works from './sections/Works'
 import EyeGame from './components/EyeGame'
 import ContactSummary from './sections/ContactSummary'
 import Contact from './sections/Contact'
-import Loader from './components/Loader'
 import CustomCursor from './components/CustomCursor'
+import Loader from './components/Loader'
 
 const App = () => {
-  const [isAssetLoaded, setIsAssetLoaded] = useState(false)
-  const [showHero, setShowHero] = useState(false)
 
-  const handleAssetsReady = useCallback(() => {
-    setIsAssetLoaded(true)
-  }, [])
 
-  const handleLoaderComplete = useCallback(() => {
-    setShowHero(true)
-  }, [])
+const [isReady, setIsReady] = useState(false)
 
   return (
     <ReactLenis root className="relative w-full min-h-screen">
-      {!showHero && (
+
+
+       {!isReady && (
         <Loader
-          isAssetLoaded={isAssetLoaded}
-          onComplete={handleLoaderComplete}
+          onComplete={() => setIsReady(true)}
         />
       )}
 
+
       {/* Keep Hero mounted (hidden or behind loader) so Planet.glb loads during the starter screen */}
-      <div
-        className={
-          showHero
-            ? 'opacity-100 animate-[heroReveal_1.2s_ease-out_forwards]'
-            : 'opacity-0 pointer-events-none select-none'
-        }
-      >
+      {isReady && (
+        <div
+          className="
+            animate-[heroReveal_1.2s_ease-out_forwards]
+          "
+        >
+
         <CustomCursor />
         <Navbar />
-        <Hero onModelLoaded={handleAssetsReady} />
+        <Hero  />
         <ServiceSummary />
         <About />
         <Services />
@@ -56,7 +51,8 @@ const App = () => {
         <EyeGame />
         <ContactSummary />
         <Contact />
-      </div>
+      </div> 
+    )}
 
       <Analytics/>
     </ReactLenis>
