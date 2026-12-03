@@ -50,7 +50,7 @@ const PortfolioHome = () => {
 
 const App = () => {
 
-  console.log('Supabase connected:', supabase)
+  // console.log('Supabase connected:', supabase)
 
   return (
     <BrowserRouter>
