@@ -37,7 +37,7 @@ const DirectChatBanner = memo(({ to = '/chat', className = '' }) => {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E4B84E] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E4B84E]" />
           </span>
-          <span>Live Channel</span>
+          {/* <span>Live Channel</span> */}
         </div>
 
         {/* Heading */}

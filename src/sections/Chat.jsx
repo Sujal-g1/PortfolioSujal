@@ -714,12 +714,12 @@ const Chat = () => {
           <span>Back</span>
         </Link>
 
-        <Link
+        {/* <Link
           to="/"
           className="text-[16px] font-semibold tracking-[0.08em] text-white"
         >
           SYRA<span className="text-[#E4B84E]">X</span>X
-        </Link>
+        </Link> */}
 
         <div className="flex items-center gap-3">
           <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full border border-[#E4B84E]/30 bg-[#E4B84E]/[0.08] text-[11px] font-medium tracking-[0.06em] uppercase text-[#F0C75E]">
@@ -727,7 +727,7 @@ const Chat = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E4B84E] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E4B84E]" />
             </span>
-            <span>Direct Channel</span>
+            {/* <span>Direct Channel</span> */}
           </div>
 
           <button
@@ -748,10 +748,10 @@ const Chat = () => {
           /* VISITOR ONBOARDING */
           <div className="w-full max-w-[440px]">
             <div className="mb-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#E4B84E]/35 bg-[#E4B84E]/[0.08] text-[11px] font-medium tracking-[0.08em] uppercase text-[#F0C75E] mb-4">
+              {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#E4B84E]/35 bg-[#E4B84E]/[0.08] text-[11px] font-medium tracking-[0.08em] uppercase text-[#F0C75E] mb-4">
                 <Sparkles size={12} />
                 <span>Direct Connection</span>
-              </div>
+              </div> */}
 
               <h1 className="text-[40px] md:text-[50px] font-normal leading-[1.08] tracking-[-0.05em] text-white">
                 Let&apos;s talk<span className="text-[#E4B84E]">.</span>

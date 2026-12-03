@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowUpRight,
+  BarChart3,
   Check,
   CheckCheck,
   Copy,
@@ -958,6 +959,7 @@ const Admin = () => {
                 )}
               </button>
             </form>
+
           </div>
         </section>
       </main>
@@ -984,6 +986,15 @@ const Admin = () => {
         </div>
 
         <div className="flex items-center gap-2.5 sm:gap-3">
+          
+          <Link
+          to="/admin/analytics"
+          className="inline-flex h-9 items-center gap-2 rounded-full border border-[#E4B84E]/30 bg-[#E4B84E]/[0.08] px-3 text-xs font-medium text-[#F0C75E] transition hover:bg-[#E4B84E]/15"
+        >
+          <BarChart3 size={14} />
+          <span>Analytics</span>
+        </Link>
+
           <button
             type="button"
             onClick={handleManualRefresh}

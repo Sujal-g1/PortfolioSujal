@@ -19,6 +19,7 @@ import NotFound from './sections/NotFound'
 import { supabase } from './lib/supabase'
 import Chat from './sections/Chat'
 import Admin from './sections/Admin'
+import AdminAnalytics from './sections/AdminAnalytics'
 
 
 const PortfolioHome = () => {
@@ -58,6 +59,7 @@ const App = () => {
         <Route path="/chat" element={<Chat />} />
         <Route path="/admin/login" element={<Admin />} />
       <Route path="/admin/messages" element={<Admin />} />
+      <Route path="/admin/analytics" element={<AdminAnalytics />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Analytics />
