@@ -82,6 +82,10 @@ const audio = {
 
 let unlockListenersAttached = false;
 
+// DEBUG: lets you inspect the audio state from the browser console
+// (e.g. __paperAudio.ctx.state). Remove once sound works in production.
+if (typeof window !== "undefined") window.__paperAudio = audio;
+
 const buildNoiseBuffer = (ctx) => {
   const size = Math.floor(ctx.sampleRate * 2);
   const fade = Math.floor(ctx.sampleRate * 0.05);
@@ -93,7 +97,7 @@ const buildNoiseBuffer = (ctx) => {
   let snap = 0;
   for (let i = 0; i < size; i++) {
     const white = Math.random() * 2 - 1;
-    b0 = 1 * b0 + white * 0.029;
+    b0 = 0.997 * b0 + white * 0.029;
     b1 = 0.985 * b1 + white * 0.032;
     b2 = 0.95 * b2 + white * 0.048;
     if (Math.random() < 0.0012) snap = (Math.random() * 2 - 1) * 1.6;
@@ -116,6 +120,13 @@ const initAudio = () => {
   if (audio.ctx) return;
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) return;
+
+  // iOS 17+: let Web Audio play even when the phone's silent switch is on
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+  } catch {
+    // not supported
+  }
 
   const ctx = new AudioContextClass();
 
