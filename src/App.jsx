@@ -20,6 +20,9 @@ import { supabase } from './lib/supabase'
 import Chat from './sections/Chat'
 import Admin from './sections/Admin'
 import AdminAnalytics from './sections/AdminAnalytics'
+import OrbitalLockGame from './sections/OrbitalLockGame'
+
+
 
 
 const PortfolioHome = () => {
@@ -60,7 +63,8 @@ const App = () => {
         <Route path="/admin/login" element={<Admin />} />
       <Route path="/admin/messages" element={<Admin />} />
       <Route path="/admin/analytics" element={<AdminAnalytics />} />
-        <Route path="*" element={<NotFound />} />
+      <Route path="*" element={<NotFound />} />
+      <Route path="/play" element={<OrbitalLockGame />} />
       </Routes>
       <Analytics />
     </BrowserRouter>

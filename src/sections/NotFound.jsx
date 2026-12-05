@@ -396,6 +396,14 @@ const NotFound = () => {
             -&gt;
           </span>
         </Link>
+
+        <Link
+    to="/play"
+    className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full border border-[#D4AF37]/60 bg-[#D4AF37]/10 text-xs font-semibold uppercase tracking-[0.22em] text-[#F5D061] hover:bg-[#F5D061] hover:text-black transition-all duration-300"
+  >
+    <span>Play Orbital Lock</span>
+  </Link>
+        
       </section>
 
       {/* Layered Animated Golden & White SVG Waves */}
