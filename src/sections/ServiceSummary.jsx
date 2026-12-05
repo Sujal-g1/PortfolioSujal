@@ -2,17 +2,24 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
+import { usePaperTear } from "../hooks/usePaperTear";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ServiceSummary = () => {
   const sectionRef = useRef(null);
+  const revealCanvasRef = useRef(null);
+
+  const { handlePointerMove, handlePointerLeave, unlockAudio } = usePaperTear(
+    sectionRef,
+    revealCanvasRef,
+    "/images/pex2.mp4"
+  );
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
-      // Subtle travel on mobile so words stay readable inside narrow viewports
       mm.add("(max-width: 767px)", () => {
         gsap.fromTo(
           "#title-service-1",
@@ -75,7 +82,6 @@ const ServiceSummary = () => {
         );
       });
 
-      // Wider kinetic parallax on tablet & desktop
       mm.add("(min-width: 768px)", () => {
         gsap.fromTo(
           "#title-service-1",
@@ -144,17 +150,24 @@ const ServiceSummary = () => {
   return (
     <section
       ref={sectionRef}
+      onPointerDown={unlockAudio}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       aria-label="Service capabilities summary"
-      className="relative my-16 sm:my-24 md:my-32 overflow-hidden select-none font-light leading-[1.15] tracking-tight text-center contact-text-responsive"
+      className="relative isolate py-16 sm:py-24 md:py-32 overflow-hidden select-none font-light leading-[1.15] tracking-tight text-center contact-text-responsive"
       style={{ fontSize: "clamp(1.75rem, 6.2vw, 5.5rem)" }}
     >
-      <div className="flex flex-col gap-2 sm:gap-4 md:gap-6">
-        {/* Row 1 */}
+      <canvas
+        ref={revealCanvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 w-full h-full"
+      />
+
+      <div className="relative z-10 flex flex-col gap-2 sm:gap-4 md:gap-6 pointer-events-none">
         <div id="title-service-1" className="will-change-transform">
           <p>Architecture</p>
         </div>
 
-        {/* Row 2 */}
         <div
           id="title-service-2"
           className="flex items-center justify-center gap-2.5 sm:gap-4 md:gap-6 whitespace-nowrap will-change-transform"
@@ -167,7 +180,6 @@ const ServiceSummary = () => {
           <p>Deployment</p>
         </div>
 
-        {/* Row 3 */}
         <div
           id="title-service-3"
           className="flex items-center justify-center gap-2.5 sm:gap-4 md:gap-6 whitespace-nowrap will-change-transform"
@@ -185,7 +197,6 @@ const ServiceSummary = () => {
           <p>Scalability</p>
         </div>
 
-        {/* Row 4 */}
         <div id="title-service-4" className="will-change-transform">
           <p>Databases</p>
         </div>
