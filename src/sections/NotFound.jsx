@@ -366,43 +366,65 @@ const NotFound = () => {
     </motion.span>
   </AnimatePresence>
 </button>
-        {/* Gold-to-White CTA Pill */}
-        <Link
-          to="/"
-          className="
-            group relative isolate overflow-hidden
-            mt-8 inline-flex items-center gap-3
-            px-7 py-3 border border-white/40 rounded-full
-            text-xs font-semibold uppercase tracking-[0.22em]
-            text-white
-            transition-all duration-300
-            hover:scale-[1.03] active:scale-[0.98]
 
-            before:absolute before:inset-0 before:-z-10
-            before:bg-white
-            before:translate-y-full
-            before:transition-transform before:duration-500
-            before:ease-[cubic-bezier(0.22,1,0.36,1)]
-            hover:before:translate-y-0
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+  {/* Primary White Wipe-Up CTA */}
+  <Link
+    to="/"
+    className="
+      group relative isolate overflow-hidden
+      inline-flex items-center gap-3
+      px-7 py-3 rounded-full
+      border border-white/40
+      text-xs font-semibold uppercase tracking-[0.22em] text-white
+      transition-all duration-300
+      hover:scale-[1.03] active:scale-[0.98]
+      hover:text-black hover:border-white
+      before:absolute before:inset-0 before:-z-10
+      before:bg-white before:translate-y-full
+      before:transition-transform before:duration-500
+      before:ease-[cubic-bezier(0.22,1,0.36,1)]
+      hover:before:translate-y-0
+    "
+  >
+    <span>Back to Base</span>
+    <span
+      aria-hidden="true"
+      className="transition-transform duration-300 group-hover:translate-x-1"
+    >
+      -&gt;
+    </span>
+  </Link>
 
-            hover:text-black hover:border-white
-          "
-        >
-          <span>Back to Base</span>
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:translate-x-1"
-          >
-            -&gt;
-          </span>
-        </Link>
-
-        <Link
+  {/* Secondary Gold Wipe-Up CTA */}
+  <Link
     to="/play"
-    className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full border border-[#D4AF37]/60 bg-[#D4AF37]/10 text-xs font-semibold uppercase tracking-[0.22em] text-[#F5D061] hover:bg-[#F5D061] hover:text-black transition-all duration-300"
+    className="
+      group relative isolate overflow-hidden
+      inline-flex items-center gap-3
+      px-7 py-3 rounded-full
+      border border-[#D4AF37]/60 bg-[#D4AF37]/10
+      text-xs font-semibold uppercase tracking-[0.22em] text-[#F5D061]
+      transition-all duration-300
+      hover:scale-[1.03] active:scale-[0.98]
+      hover:text-black hover:border-[#F5D061]
+      before:absolute before:inset-0 before:-z-10
+      before:bg-gradient-to-r before:from-[#F5D061] before:to-[#D4AF37]
+      before:translate-y-full
+      before:transition-transform before:duration-500
+      before:ease-[cubic-bezier(0.22,1,0.36,1)]
+      hover:before:translate-y-0
+    "
   >
     <span>Play Orbital Lock</span>
+    <span
+      aria-hidden="true"
+      className="transition-transform duration-300 group-hover:translate-x-1"
+    >
+      -&gt;
+    </span>
   </Link>
+</div>
         
       </section>
 
