@@ -395,10 +395,13 @@ const NotFound = () => {
       -&gt;
     </span>
   </Link>
+</div>
 
-  {/* Secondary Gold Wipe-Up CTA */}
+ <div className='mt-8 flex flex-wrap items-center justify-center gap-4'>
+
+   {/* orbital lock*/}
   <Link
-    to="/play"
+    to="/orbital"
     className="
       group relative isolate overflow-hidden
       inline-flex items-center gap-3
@@ -424,7 +427,95 @@ const NotFound = () => {
       -&gt;
     </span>
   </Link>
-</div>
+
+   {/* 2048*/}
+  <Link
+    to="/game2048"
+    className="
+      group relative isolate overflow-hidden
+      inline-flex items-center gap-3
+      px-7 py-3 rounded-full
+      border border-[#D4AF37]/60 bg-[#D4AF37]/10
+      text-xs font-semibold uppercase tracking-[0.22em] text-[#F5D061]
+      transition-all duration-300
+      hover:scale-[1.03] active:scale-[0.98]
+      hover:text-black hover:border-[#F5D061]
+      before:absolute before:inset-0 before:-z-10
+      before:bg-gradient-to-r before:from-[#F5D061] before:to-[#D4AF37]
+      before:translate-y-full
+      before:transition-transform before:duration-500
+      before:ease-[cubic-bezier(0.22,1,0.36,1)]
+      hover:before:translate-y-0
+    "
+  >
+    <span>Play 2048</span>
+    <span
+      aria-hidden="true"
+      className="transition-transform duration-300 group-hover:translate-x-1"
+    >
+      -&gt;
+    </span>
+  </Link>
+
+   {/* gravity shift*/}
+  <Link
+    to="/gravity"
+    className="
+      group relative isolate overflow-hidden
+      inline-flex items-center gap-3
+      px-7 py-3 rounded-full
+      border border-[#D4AF37]/60 bg-[#D4AF37]/10
+      text-xs font-semibold uppercase tracking-[0.22em] text-[#F5D061]
+      transition-all duration-300
+      hover:scale-[1.03] active:scale-[0.98]
+      hover:text-black hover:border-[#F5D061]
+      before:absolute before:inset-0 before:-z-10
+      before:bg-gradient-to-r before:from-[#F5D061] before:to-[#D4AF37]
+      before:translate-y-full
+      before:transition-transform before:duration-500
+      before:ease-[cubic-bezier(0.22,1,0.36,1)]
+      hover:before:translate-y-0
+    "
+  >
+    <span>Play Gravity Shift</span>
+    <span
+      aria-hidden="true"
+      className="transition-transform duration-300 group-hover:translate-x-1"
+    >
+      -&gt;
+    </span>
+  </Link>
+
+  {/*  circuit router */}
+  <Link
+    to="/circuit"
+    className="
+      group relative isolate overflow-hidden
+      inline-flex items-center gap-3
+      px-7 py-3 rounded-full
+      border border-[#D4AF37]/60 bg-[#D4AF37]/10
+      text-xs font-semibold uppercase tracking-[0.22em] text-[#F5D061]
+      transition-all duration-300
+      hover:scale-[1.03] active:scale-[0.98]
+      hover:text-black hover:border-[#F5D061]
+      before:absolute before:inset-0 before:-z-10
+      before:bg-gradient-to-r before:from-[#F5D061] before:to-[#D4AF37]
+      before:translate-y-full
+      before:transition-transform before:duration-500
+      before:ease-[cubic-bezier(0.22,1,0.36,1)]
+      hover:before:translate-y-0
+    "
+  >
+    <span>Play Circuit Router</span>
+    <span
+      aria-hidden="true"
+      className="transition-transform duration-300 group-hover:translate-x-1"
+    >
+      -&gt;
+    </span>
+  </Link>
+
+ </div>
         
       </section>
 
