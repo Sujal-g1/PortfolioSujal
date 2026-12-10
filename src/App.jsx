@@ -22,6 +22,9 @@ import Admin from './sections/Admin'
 import AdminAnalytics from './sections/AdminAnalytics'
 import OrbitalLockGame from './sections/OrbitalLockGame'
 import GithubActivity from './sections/GithubActivity'
+import Game2048 from './components/Games2048'
+import GravityShiftGame from './components/GravityShiftGame'
+import CircuitRouterGame from './components/CircuitRouterGame'
 
 
 
@@ -66,7 +69,10 @@ const App = () => {
       <Route path="/admin/messages" element={<Admin />} />
       <Route path="/admin/analytics" element={<AdminAnalytics />} />
       <Route path="*" element={<NotFound />} />
-      <Route path="/play" element={<OrbitalLockGame />} />
+      <Route path="/orbital-lock" element={<OrbitalLockGame />} />
+     <Route path="/game2048" element={<Game2048 />} />
+    <Route path="/gravity" element={<GravityShiftGame />} />
+    <Route path="/circuit" element={<CircuitRouterGame />} />
       </Routes>
       <Analytics />
     </BrowserRouter>
