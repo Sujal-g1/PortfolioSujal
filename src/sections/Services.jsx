@@ -45,7 +45,7 @@ const Services = () => {
     >
       <AnimatedHeaderSection
         subTitle="Behind the Screen, Beyond the Scene"
-        title="Service"
+        title="Services"
         text={text}
         textColor="text-white"
         withScrollTrigger={true}

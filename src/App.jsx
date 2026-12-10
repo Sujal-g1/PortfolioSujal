@@ -21,6 +21,7 @@ import Chat from './sections/Chat'
 import Admin from './sections/Admin'
 import AdminAnalytics from './sections/AdminAnalytics'
 import OrbitalLockGame from './sections/OrbitalLockGame'
+import GithubActivity from './sections/GithubActivity'
 
 
 
@@ -41,6 +42,7 @@ const PortfolioHome = () => {
           <About />
           <Services />
           <Skills />
+          <GithubActivity username="Sujal-g1" />
           <Works />
           <EyeGame />
           <ContactSummary />
