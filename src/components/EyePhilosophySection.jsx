@@ -214,9 +214,9 @@ const EyePhilosophySection = () => {
               <span>+</span>
               <span>Vision &amp; Ethos</span>
             </div>
-            <span className="text-[11px] uppercase tracking-[0.22em] text-white/40">
+            {/* <span className="text-[11px] uppercase tracking-[0.22em] text-white/40">
               00 / FOCUS
-            </span>
+            </span> */}
           </div>
 
           {/* Dual Gaze-Tracking Eyes Centered Above Quote */}
@@ -278,11 +278,11 @@ const EyePhilosophySection = () => {
 
           {/* Bottom Attribution Bar */}
           <div className="eye-quote-reveal mt-12 sm:mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-[11px] sm:text-xs uppercase tracking-[0.22em]">
-            <div className="flex items-center gap-3 text-white/70">
+            {/* <div className="flex items-center gap-3 text-white/70">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#f5bf03]" />
               <span>Principle · Unattributed</span>
-            </div>
-            <span className="text-white/40">Move cursor to guide gaze &amp; gold</span>
+            </div> */}
+            {/* <span className="text-white/40">Move cursor to guide gaze &amp; gold</span> */}
           </div>
         </div>
       </section>
