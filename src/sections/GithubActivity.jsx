@@ -2,8 +2,8 @@ import { memo, useEffect, useMemo, useRef, useState } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/all"
 import { useGSAP } from "@gsap/react"
-import { ArrowUpRight } from "lucide-react"
-import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+import AnimatedHeaderSection from "../components/AnimatedHeaderSection"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -14,6 +14,7 @@ const LEVEL_CLASSES = [
   "bg-[#D4A418] border-[#f5bf03]", // level 3 — vibrant metallic gold
   "bg-[#f5bf03] border-[#FFE58F] shadow-[0_0_12px_rgba(245,191,3,0.55)]", // level 4 — bright peak gold
 ]
+
 const MONTH_NAMES = [
   "Jan",
   "Feb",
@@ -44,6 +45,7 @@ const GithubActivity = ({ username = "Sujal-g1" }) => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   const [hoveredDay, setHoveredDay] = useState(null)
+  const [hasScrolled, setHasScrolled] = useState(false)
 
   const sectionRef = useRef(null)
   const contentRef = useRef(null)
@@ -196,6 +198,12 @@ const GithubActivity = ({ username = "Sujal-g1" }) => {
     { scope: sectionRef, dependencies: [loading, weeks.length] }
   )
 
+  const handleGridScroll = (e) => {
+    if (!hasScrolled && e.currentTarget.scrollLeft > 12) {
+      setHasScrolled(true)
+    }
+  }
+
   return (
     <section
       ref={sectionRef}
@@ -212,7 +220,7 @@ const GithubActivity = ({ username = "Sujal-g1" }) => {
       />
 
       <div ref={contentRef} className="font-light">
-        {/* Full-bleed Architectural Index Strip (Matches Services & Works rows) */}
+        {/* Full-bleed Architectural Index Strip */}
         <div className="border-t border-white/25 px-5 py-6 sm:px-8 md:px-10 lg:px-14">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             {/* Inline Editorial Metrics */}
@@ -348,72 +356,95 @@ const GithubActivity = ({ username = "Sujal-g1" }) => {
               </a>
             </div>
           ) : (
-            <div
-              ref={gridWrapperRef}
-              className="overflow-x-auto pb-2"
-              onMouseLeave={() => setHoveredDay(null)}
-            >
-              <div className="min-w-[740px] w-full">
-                {/* Month Headers */}
+            <>
+              <div className="relative">
                 <div
-                  className="mb-2.5 grid gap-1 text-[11px] uppercase tracking-[0.15em] text-white/40"
-                  style={{
-                    gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
-                  }}
+                  ref={gridWrapperRef}
+                  onScroll={handleGridScroll}
+                  onMouseLeave={() => setHoveredDay(null)}
+                  className="no-scrollbar overflow-x-auto pb-1"
                 >
-                  {weeks.map((_, wIdx) => {
-                    const found = monthLabels.find((m) => m.weekIndex === wIdx)
-                    return (
-                      <span key={wIdx} className="truncate">
-                        {found ? found.label : ""}
-                      </span>
-                    )
-                  })}
-                </div>
-
-                {/* Contribution Cells */}
-                <div
-                  className="grid gap-1 sm:gap-1.5"
-                  style={{
-                    gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
-                  }}
-                >
-                  {weeks.map((week, wIdx) => (
+                  <div className="min-w-[740px] w-full">
+                    {/* Month Headers */}
                     <div
-                      key={wIdx}
-                      className="gh-week-col grid grid-rows-7 gap-1 sm:gap-1.5"
+                      className="mb-2.5 grid gap-1 text-[11px] uppercase tracking-[0.15em] text-white/40"
+                      style={{
+                        gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
+                      }}
                     >
-                      {week.map((day, dIdx) => {
-                        if (!day) {
-                          return (
-                            <div
-                              key={`empty-${wIdx}-${dIdx}`}
-                              className="aspect-square w-full"
-                            />
-                          )
-                        }
-
-                        const level = Math.min(4, Math.max(0, day.level ?? 0))
-                        const isHovered = hoveredDay?.date === day.date
-
+                      {weeks.map((_, wIdx) => {
+                        const found = monthLabels.find((m) => m.weekIndex === wIdx)
                         return (
-                          <button
-                            key={day.date}
-                            type="button"
-                            onMouseEnter={() => setHoveredDay(day)}
-                            onFocus={() => setHoveredDay(day)}
-                            aria-label={`${day.count} contributions on ${day.date}`}
-                            className={`aspect-square w-full rounded-[2px] sm:rounded-[3px] border transition-transform duration-150 focus:outline-none ${
-                              LEVEL_CLASSES[level]
-                            } ${isHovered ? "ring-1 ring-white scale-125 z-10" : ""}`}
-                          />
+                          <span key={wIdx} className="truncate">
+                            {found ? found.label : ""}
+                          </span>
                         )
                       })}
                     </div>
-                  ))}
+
+                    {/* Contribution Cells */}
+                    <div
+                      className="grid gap-1 sm:gap-1.5"
+                      style={{
+                        gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
+                      }}
+                    >
+                      {weeks.map((week, wIdx) => (
+                        <div
+                          key={wIdx}
+                          className="gh-week-col grid grid-rows-7 gap-1 sm:gap-1.5"
+                        >
+                          {week.map((day, dIdx) => {
+                            if (!day) {
+                              return (
+                                <div
+                                  key={`empty-${wIdx}-${dIdx}`}
+                                  className="aspect-square w-full"
+                                />
+                              )
+                            }
+
+                            const level = Math.min(4, Math.max(0, day.level ?? 0))
+                            const isHovered = hoveredDay?.date === day.date
+
+                            return (
+                              <button
+                                key={day.date}
+                                type="button"
+                                onMouseEnter={() => setHoveredDay(day)}
+                                onFocus={() => setHoveredDay(day)}
+                                aria-label={`${day.count} contributions on ${day.date}`}
+                                className={`aspect-square w-full rounded-[2px] sm:rounded-[3px] border transition-transform duration-150 focus:outline-none ${
+                                  LEVEL_CLASSES[level]
+                                } ${isHovered ? "ring-1 ring-white scale-125 z-10" : ""}`}
+                              />
+                            )
+                          })}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
+
+                {/* Mobile-only right-edge gradient hint */}
+                <div
+                  aria-hidden="true"
+                  className={`sm:hidden pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black via-black/65 to-transparent transition-opacity duration-300 ${
+                    hasScrolled ? "opacity-0" : "opacity-100"
+                  }`}
+                />
               </div>
-            </div>
+
+              {/* Mobile-only scroll cue positioned cleanly below the bar */}
+              <div
+                className={`sm:hidden mt-3 flex items-center justify-end gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#f5bf03] transition-opacity duration-300 ${
+                  hasScrolled ? "opacity-0 pointer-events-none" : "opacity-100"
+                }`}
+              >
+                <span>Scroll right</span>
+                <ArrowRight size={12} className="animate-pulse" />
+              </div>
+            </>
           )}
         </div>
 
