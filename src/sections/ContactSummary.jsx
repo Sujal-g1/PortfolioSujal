@@ -42,10 +42,10 @@ const items2 = [ "contact me", "contact me", "contact me", "contact me", "contac
     </div>
 
     {/* marquee */}
-    <Marquee items={items2} reverse={true}
+    {/* <Marquee items={items2} reverse={true}
     className="text-black bg-transparent border-y-2"
     iconClassName="stroke-gold storke-2 text-primary"
-    icon="material-symbols-light:square"/>
+    icon="material-symbols-light:square"/> */}
 
     </section>
   )

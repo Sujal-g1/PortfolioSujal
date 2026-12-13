@@ -9,7 +9,6 @@ import Services from './sections/Services'
 import About from './sections/About'
 import Skills from './sections/Skills'
 import Works from './sections/Works'
-import EyeGame from './components/EyeGame'
 import ContactSummary from './sections/ContactSummary'
 import Contact from './sections/Contact'
 import CustomCursor from './components/CustomCursor'
@@ -25,8 +24,7 @@ import GithubActivity from './sections/GithubActivity'
 import Game2048 from './components/Games2048'
 import GravityShiftGame from './components/GravityShiftGame'
 import CircuitRouterGame from './components/CircuitRouterGame'
-
-
+import EyePhilosophySection from './components/EyePhilosophySection'
 
 
 const PortfolioHome = () => {
@@ -47,7 +45,7 @@ const PortfolioHome = () => {
           <Skills />
           <GithubActivity username="Sujal-g1" />
           <Works />
-          <EyeGame />
+          <EyePhilosophySection />
           <ContactSummary />
           <Contact />
         </div>

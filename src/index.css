@@ -705,3 +705,98 @@ svg {
   background: #51452c;
   border-radius: 20px;
 }
+
+
+/* ------------ dotted typography */
+
+/* ========================================
+   SYRAXX — DOTTED QUOTE TYPOGRAPHY
+======================================== */
+
+.syraxx-dot-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.syraxx-dot-letter {
+  display: inline-block;
+  position: relative;
+  cursor: default;
+  user-select: none;
+
+  color: transparent;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.94) 1.05px,
+    rgba(255, 255, 255, 0.35) 1.3px,
+    transparent 1.65px
+  );
+  background-size: 6px 6px;
+  background-position: center;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 0 0 transparent);
+  transition:
+    filter 320ms ease,
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-size 320ms ease;
+}
+
+.syraxx-dot-letter:hover,
+.syraxx-dot-letter.is-gold {
+  background-image: radial-gradient(
+    circle,
+    rgba(245, 191, 3, 1) 1.15px,
+    rgba(212, 175, 55, 0.78) 1.4px,
+    transparent 1.75px
+  );
+  background-size: 5px 5px;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 0 10px rgba(245, 191, 3, 0.55));
+  transform: translateY(-3px) scale(1.04);
+}
+
+.syraxx-dot-stage:has(.syraxx-dot-letter:hover)
+  .syraxx-dot-letter:not(:hover):not(.is-gold) {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.12));
+  opacity: 0.72;
+}
+
+.syraxx-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+}
+
+@media (max-width: 640px) {
+  .syraxx-dot-letter {
+    background-size: 4px 4px;
+    background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.94) 0.85px,
+      rgba(255, 255, 255, 0.3) 1.05px,
+      transparent 1.35px
+    );
+  }
+
+  .syraxx-dot-letter:hover,
+  .syraxx-dot-letter.is-gold {
+    background-size: 4px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .syraxx-dot-letter,
+  .syraxx-dot-letter:hover {
+    transition: none;
+    transform: none;
+  }
+}
