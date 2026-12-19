@@ -7,6 +7,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { Link } from 'react-scroll'
 import ResumeDownloadButton from '../components/ResumeDownloadButton'
+import { usePWAInstall } from '../hooks/usePWAInstall'
 
 const Navbar = () => {
     const navRef = useRef(null)
@@ -20,6 +21,18 @@ const Navbar = () => {
 
     const [isOpen, setIsOpen] = useState(false)
     const [showBurger, setShowBurger] = useState(true)
+
+    const { canInstall, isIOS, hasNativePrompt, promptInstall } = usePWAInstall()
+    const [iosHint, setIosHint] = useState(false)
+
+        const handleInstallClick = async () => {
+            if (hasNativePrompt) {
+                await promptInstall()
+                closeMenu()
+            } else if (isIOS) {
+                setIosHint(prev => !prev)
+            }
+        }
 
     const nav = ['home', 'services', 'about', 'work', 'contact']
 
@@ -303,7 +316,47 @@ const Navbar = () => {
                         <span className="text-lg">↓</span>
                     </a> */}
 
-                    <ResumeDownloadButton />
+                    {/* <ResumeDownloadButton /> */}
+
+                   <div className="flex flex-col items-start gap-3">
+    <ResumeDownloadButton />
+
+    {canInstall && (
+        <button
+            type="button"
+            onClick={handleInstallClick}
+            className="
+                inline-flex
+                items-center
+                justify-center
+                gap-2
+                px-5
+                py-3
+                text-[11px]
+                tracking-widest
+                uppercase
+                border border-white/30
+                rounded-full
+                cursor-pointer
+                transition-all
+                duration-300
+                hover:scale-105
+                hover:border-white
+                hover:bg-white
+                hover:text-black
+            "
+        >
+            Install App
+            <span className="text-sm">↓</span>
+        </button>
+    )}
+
+    {iosHint && (
+        <p className="text-xs normal-case tracking-normal text-white/60">
+            On iPhone/iPad: tap Share → Add to Home Screen.
+        </p>
+    )}
+</div>
 
 
                 </div>

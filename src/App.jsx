@@ -14,6 +14,7 @@ import Contact from './sections/Contact'
 import CustomCursor from './components/CustomCursor'
 import Loader from './components/Loader'
 import NotFound from './sections/NotFound'
+import ReloadPrompt from './components/ReloadPrompt'
 
 import { supabase } from './lib/supabase'
 import Chat from './sections/Chat'
@@ -55,7 +56,6 @@ const PortfolioHome = () => {
 }
 
 const App = () => {
-
   // console.log('Supabase connected:', supabase)
 
   return (
@@ -64,14 +64,15 @@ const App = () => {
         <Route path="/" element={<PortfolioHome />} />
         <Route path="/chat" element={<Chat />} />
         <Route path="/admin/login" element={<Admin />} />
-      <Route path="/admin/messages" element={<Admin />} />
-      <Route path="/admin/analytics" element={<AdminAnalytics />} />
-      <Route path="*" element={<NotFound />} />
-      <Route path="/orbital-lock" element={<OrbitalLockGame />} />
-     <Route path="/game2048" element={<Game2048 />} />
-    <Route path="/gravity" element={<GravityShiftGame />} />
-    <Route path="/circuit" element={<CircuitRouterGame />} />
+        <Route path="/admin/messages" element={<Admin />} />
+        <Route path="/admin/analytics" element={<AdminAnalytics />} />
+        <Route path="/orbital-lock" element={<OrbitalLockGame />} />
+        <Route path="/game2048" element={<Game2048 />} />
+        <Route path="/gravity" element={<GravityShiftGame />} />
+        <Route path="/circuit" element={<CircuitRouterGame />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
+      <ReloadPrompt />
       <Analytics />
     </BrowserRouter>
   )
