@@ -318,36 +318,28 @@ const Navbar = () => {
 
                     {/* <ResumeDownloadButton /> */}
 
-                   <div className="flex flex-col items-start gap-3">
+                <div className="flex flex-col items-start gap-3">
     <ResumeDownloadButton />
 
     {canInstall && (
         <button
             type="button"
             onClick={handleInstallClick}
-            className="
-                inline-flex
-                items-center
-                justify-center
-                gap-2
-                px-5
-                py-3
-                text-[11px]
-                tracking-widest
-                uppercase
-                border border-white/30
-                rounded-full
-                cursor-pointer
-                transition-all
-                duration-300
-                hover:scale-105
-                hover:border-white
-                hover:bg-white
-                hover:text-black
-            "
+            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/55 bg-[#121212] px-6 py-3.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.1em] text-white cursor-pointer transition-colors duration-300 hover:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
-            Install App
-            <span className="text-sm">↓</span>
+            {/* White Wipe-Up Fill Layer */}
+            <span
+                aria-hidden="true"
+                className="absolute inset-0 translate-y-full bg-gradient-to-r from-white via-zinc-100 to-zinc-300 transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0"
+            />
+
+            {/* Foreground Content */}
+            <span className="relative z-10 inline-flex items-center gap-2.5 transition-colors duration-300 group-hover:text-black group-focus-visible:text-black">
+                <span>Install App</span>
+                <span className="text-sm text-white/80 transition-all duration-300 group-hover:translate-y-0.5 group-hover:text-black group-focus-visible:text-black">
+                    ↓
+                </span>
+            </span>
         </button>
     )}
 

@@ -21,8 +21,9 @@ export default function ReloadPrompt() {
     setShowIOSGuide(false)
   }
 
-  const handleInstall = async () => {
+const handleInstall = async () => {
     if (hasNativePrompt) {
+      dismissInstall()
       await promptInstall()
     } else if (isIOS) {
       setShowIOSGuide(true)
