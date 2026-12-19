@@ -13,6 +13,23 @@ const QUOTE_LINES = [
 
 const GOLD_WORDS = new Set(["hardwork"])
 
+// C Major Pentatonic frequencies (C4 to E6) so sweeping across words always sounds harmonious
+const PIANO_NOTES = [
+  261.63, // C4
+  293.66, // D4
+  329.63, // E4
+  392.0,  // G4
+  440.0,  // A4
+  523.25, // C5
+  587.33, // D5
+  659.25, // E5
+  783.99, // G5
+  880.0,  // A5
+  1046.5, // C6
+  1174.66,// D6
+  1318.51,// E6
+]
+
 const EyePhilosophySection = () => {
   const [hoveredEye, setHoveredEye] = useState(null) // 1 | 2 | null
 
@@ -24,39 +41,45 @@ const EyePhilosophySection = () => {
   const iris2Ref = useRef(null)
   const audioCtxRef = useRef(null)
   const lastHoverSoundAtRef = useRef(0)
+  const lastWordSoundAtRef = useRef(0)
 
-  const tokenizedLines = useMemo(
-    () =>
-      QUOTE_LINES.map((line) =>
-        line.split(" ").map((word) => {
-          const clean = word.toLowerCase().replace(/[^a-z]/g, "")
-          return {
-            word,
-            isGoldWord: GOLD_WORDS.has(clean),
-            chars: Array.from(word),
-          }
-        })
-      ),
-    []
-  )
+  const tokenizedLines = useMemo(() => {
+    let globalWordIndex = 0
+    return QUOTE_LINES.map((line) =>
+      line.split(" ").map((word) => {
+        const clean = word.toLowerCase().replace(/[^a-z]/g, "")
+        const wordIndex = globalWordIndex++
+        return {
+          word,
+          wordIndex,
+          isGoldWord: GOLD_WORDS.has(clean),
+          chars: Array.from(word),
+        }
+      })
+    )
+  }, [])
+
+  const getAudioContext = useCallback(() => {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext
+    if (!AudioContextClass) return null
+    if (!audioCtxRef.current) {
+      audioCtxRef.current = new AudioContextClass()
+    }
+    const ctx = audioCtxRef.current
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {})
+    }
+    return ctx
+  }, [])
 
   const playEyeHoverSound = useCallback(() => {
     const nowMs = Date.now()
     if (nowMs - lastHoverSoundAtRef.current < 140) return
     lastHoverSoundAtRef.current = nowMs
 
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext
-    if (!AudioContextClass) return
-
     try {
-      if (!audioCtxRef.current) {
-        audioCtxRef.current = new AudioContextClass()
-      }
-
-      const ctx = audioCtxRef.current
-      if (ctx.state === "suspended") {
-        ctx.resume().catch(() => {})
-      }
+      const ctx = getAudioContext()
+      if (!ctx) return
 
       const osc = ctx.createOscillator()
       const gain = ctx.createGain()
@@ -76,7 +99,65 @@ const EyePhilosophySection = () => {
     } catch {
       // Ignore Web Audio restrictions
     }
-  }, [])
+  }, [getAudioContext])
+
+  // Soft felt-piano synthesis for word hover
+  const playPianoNote = useCallback(
+    (wordIndex, isGoldWord = false) => {
+      const nowMs = Date.now()
+      if (nowMs - lastWordSoundAtRef.current < 45) return
+      lastWordSoundAtRef.current = nowMs
+
+      try {
+        const ctx = getAudioContext()
+        if (!ctx) return
+
+        const now = ctx.currentTime
+        const freq = PIANO_NOTES[wordIndex % PIANO_NOTES.length]
+
+        // Warm low-pass filter that gently closes like a real piano string
+        const filter = ctx.createBiquadFilter()
+        filter.type = "lowpass"
+        filter.frequency.setValueAtTime(isGoldWord ? 3600 : 2600, now)
+        filter.frequency.exponentialRampToValueAtTime(650, now + 0.7)
+
+        // Master amplitude envelope (fast hammer attack + smooth decay)
+        const masterGain = ctx.createGain()
+        masterGain.gain.setValueAtTime(0.0001, now)
+        masterGain.gain.linearRampToValueAtTime(isGoldWord ? 0.14 : 0.09, now + 0.008)
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85)
+
+        // Fundamental tone
+        const osc1 = ctx.createOscillator()
+        osc1.type = "triangle"
+        osc1.frequency.setValueAtTime(freq, now)
+
+        // 2nd harmonic for piano richness
+        const osc2 = ctx.createOscillator()
+        osc2.type = "sine"
+        osc2.frequency.setValueAtTime(freq * 2, now)
+
+        const osc2Gain = ctx.createGain()
+        osc2Gain.gain.setValueAtTime(0.28, now)
+        osc2Gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45)
+
+        osc1.connect(filter)
+        osc2.connect(osc2Gain)
+        osc2Gain.connect(filter)
+
+        filter.connect(masterGain)
+        masterGain.connect(ctx.destination)
+
+        osc1.start(now)
+        osc2.start(now)
+        osc1.stop(now + 0.88)
+        osc2.stop(now + 0.5)
+      } catch {
+        // Ignore Web Audio restrictions
+      }
+    },
+    [getAudioContext]
+  )
 
   // 60fps direct DOM gaze tracking
   useEffect(() => {
@@ -214,9 +295,6 @@ const EyePhilosophySection = () => {
               <span>+</span>
               <span>Vision &amp; Ethos</span>
             </div>
-            {/* <span className="text-[11px] uppercase tracking-[0.22em] text-white/40">
-              00 / FOCUS
-            </span> */}
           </div>
 
           {/* Dual Gaze-Tracking Eyes Centered Above Quote */}
@@ -260,8 +338,16 @@ const EyePhilosophySection = () => {
                 key={lineIdx}
                 className="eye-quote-reveal flex flex-wrap justify-center gap-x-[0.28em] gap-y-1"
               >
-                {words.map(({ word, isGoldWord, chars }, wIdx) => (
-                  <span key={`${lineIdx}-${wIdx}`} className="syraxx-dot-word">
+                {words.map(({ word, wordIndex, isGoldWord, chars }, wIdx) => (
+                  <span
+                    key={`${lineIdx}-${wIdx}`}
+                    data-no-hover-sound="true"
+                    onPointerEnter={(e) => {
+                      e.stopPropagation()
+                      playPianoNote(wordIndex, isGoldWord)
+                    }}
+                    className="syraxx-dot-word cursor-pointer"
+                  >
                     {chars.map((char, cIdx) => (
                       <span
                         key={`${lineIdx}-${wIdx}-${cIdx}`}
@@ -277,13 +363,7 @@ const EyePhilosophySection = () => {
           </blockquote>
 
           {/* Bottom Attribution Bar */}
-          <div className="eye-quote-reveal mt-12 sm:mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-[11px] sm:text-xs uppercase tracking-[0.22em]">
-            {/* <div className="flex items-center gap-3 text-white/70">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#f5bf03]" />
-              <span>Principle · Unattributed</span>
-            </div> */}
-            {/* <span className="text-white/40">Move cursor to guide gaze &amp; gold</span> */}
-          </div>
+          <div className="eye-quote-reveal mt-12 sm:mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-[11px] sm:text-xs uppercase tracking-[0.22em]" />
         </div>
       </section>
     </div>
